@@ -1,203 +1,243 @@
+package nerupanjava;
+
 import java.util.*;
+
+// Abstract class for Animal
 abstract class Animal {
-protected int animalId;
-protected String name;
-protected String species;
-protected int age;
-protected String healthStatus;
-protected boolean adopted;
-public Animal(int animalId, String name, String species, int age, String healthStatus) {
-this.animalId = animalId;
-this.name = name;
-this.species = species;
-this.age = age;
-this.healthStatus = healthStatus;
-this.adopted = false;
+    protected int animalId;
+    protected String name;
+    protected String species;
+    protected int age;
+    protected String healthStatus;
+    protected boolean adopted;
+
+    public Animal(int animalId, String name, String species, int age, String healthStatus) {
+        this.animalId = animalId;
+        this.name = name;
+        this.species = species;
+        this.age = age;
+        this.healthStatus = healthStatus;
+        this.adopted = false;
+    }
+
+    public int getAnimalId() { return animalId; }
+    public boolean isAdopted() { return adopted; }
+    public String getSpecies() { return species; }
+    public int getAge() { return age; }
+    public void setHealthStatus(String status) { this.healthStatus = status; }
+    public String getHealthStatus() { return healthStatus; }
+    public void markAdopted() { this.adopted = true; }
+
+    public abstract void displayProfile();
 }
-public int getAnimalId() { return animalId; }
-public boolean isAdopted() { return adopted; }
-public String getSpecies() { return species; }
-public int getAge() { return age; }
-public void setHealthStatus(String status) { this.healthStatus = status; }
-public String getHealthStatus() { return healthStatus; }
-public void markAdopted() { this.adopted = true; }
-public abstract void displayProfile();
-}
+
+// Dog class
 class Dog extends Animal {
-private String breed;
-private String behaviorTraits;
-public Dog(int animalId, String name, int age, String healthStatus, String breed, String
-behaviorTraits) {
+    private String breed;
+    private String behaviorTraits;
 
-super(animalId, name, "Dog", age, healthStatus);
-this.breed = breed;
-this.behaviorTraits = behaviorTraits;
+    public Dog(int animalId, String name, int age, String healthStatus, String breed, String behaviorTraits) {
+        super(animalId, name, "Dog", age, healthStatus);
+        this.breed = breed;
+        this.behaviorTraits = behaviorTraits;
+    }
+
+    @Override
+    public void displayProfile() {
+        System.out.println("🐶 Dog ID: " + animalId + ", Name: " + name + ", Age: " + age +
+                ", Breed: " + breed + ", Traits: " + behaviorTraits + ", Health: " + healthStatus +
+                ", Adopted: " + adopted);
+    }
+
+    public String getBreed() { return breed; }
 }
-@Override
-public void displayProfile() {
-System.out.println("🐶Dog ID: " + animalId + ", Name: " + name + ", Age: " + age +
-", Breed: " + breed + ", Traits: " + behaviorTraits + ", Health: " + healthStatus +
-", Adopted: " + adopted);
-}
-public String getBreed() { return breed; }
-}
+
+// Cat class
 class Cat extends Animal {
-private String breed;
-private String behaviorTraits;
-public Cat(int animalId, String name, int age, String healthStatus, String breed, String
-behaviorTraits) {
-super(animalId, name, "Cat", age, healthStatus);
-this.breed = breed;
-this.behaviorTraits = behaviorTraits;
+    private String breed;
+    private String behaviorTraits;
+
+    public Cat(int animalId, String name, int age, String healthStatus, String breed, String behaviorTraits) {
+        super(animalId, name, "Cat", age, healthStatus);
+        this.breed = breed;
+        this.behaviorTraits = behaviorTraits;
+    }
+
+    @Override
+    public void displayProfile() {
+        System.out.println("🐱 Cat ID: " + animalId + ", Name: " + name + ", Age: " + age +
+                ", Breed: " + breed + ", Traits: " + behaviorTraits + ", Health: " + healthStatus +
+                ", Adopted: " + adopted);
+    }
+
+    public String getBreed() { return breed; }
 }
-@Override
-public void displayProfile() {
-System.out.println("🐱Cat ID: " + animalId + ", Name: " + name + ", Age: " + age +
-", Breed: " + breed + ", Traits: " + behaviorTraits + ", Health: " + healthStatus +
-", Adopted: " + adopted);
-}
-public String getBreed() { return breed; }
-}
+
+// Adopter class
 class Adopter {
-private int adopterId;
+    private int adopterId;
+    private String name;
+    private String phone;
+    private String preferences;
+    private boolean approved;
 
-private String name;
-private String phone;
-private String preferences; // e.g., "Dog-Labrador"
-private boolean approved;
-public Adopter(int adopterId, String name, String phone, String preferences, boolean approved) {
-this.adopterId = adopterId;
-this.name = name;
-this.phone = phone;
-this.preferences = preferences;
-this.approved = approved;
+    public Adopter(int adopterId, String name, String phone, String preferences, boolean approved) {
+        this.adopterId = adopterId;
+        this.name = name;
+        this.phone = phone;
+        this.preferences = preferences;
+        this.approved = approved;
+    }
+
+    public int getAdopterId() { return adopterId; }
+    public String getPreferences() { return preferences; }
+    public boolean isApproved() { return approved; }
+    public String getName() { return name; }
+
+    public void displayInfo() {
+        System.out.println("👤 Adopter ID: " + adopterId + ", Name: " + name +
+                ", Phone: " + phone + ", Preferences: " + preferences +
+                ", Approved: " + approved);
+    }
 }
-public int getAdopterId() { return adopterId; }
-public String getPreferences() { return preferences; }
-public boolean isApproved() { return approved; }
-public String getName() { return name; }
-public void displayInfo() {
-System.out.println("👤Adopter ID: " + adopterId + ", Name: " + name +
-", Phone: " + phone + ", Preferences: " + preferences +
-", Approved: " + approved);
-}
-}
+
+// ShelterService class
 class ShelterService {
-private List<Animal> animals = new ArrayList<>();
-private List<Adopter> adopters = new ArrayList<>();
-private List<String> adoptionLogs = new ArrayList<>();
-public void intake(Animal animal) {
-animals.add(animal);
-System.out.println("✅Animal intake successful: " + animal.name);
-}
-public void registerAdopter(Adopter adopter) {
-adopters.add(adopter);
+    private List<Animal> animals = new ArrayList<>();
+    private List<Adopter> adopters = new ArrayList<>();
+    private List<String> adoptionLogs = new ArrayList<>();
 
-System.out.println("✅Adopter registered: " + adopter.getName());
-}
-public void vaccinate(int animalId) {
-for (Animal a : animals) {
-if (a.getAnimalId() == animalId && !a.getHealthStatus().equalsIgnoreCase("Vaccinated")) {
-a.setHealthStatus("Vaccinated");
-System.out.println("💉Animal ID " + animalId + " has been vaccinated.");
-return;
-}
-}
-System.out.println("⚠️Animal not found or already vaccinated.");
-}
-public Animal matchAdopter(String species) {
-for (Animal a : animals) {
-if (a.getSpecies().equalsIgnoreCase(species) && !a.isAdopted()) {
-return a;
-}
-}
-return null;
-}
-public Animal matchAdopter(String species, String breed) {
-for (Animal a : animals) {
-if (a.getSpecies().equalsIgnoreCase(species) && !a.isAdopted()) {
-if (a instanceof Dog && ((Dog) a).getBreed().equalsIgnoreCase(breed)) return a;
-if (a instanceof Cat && ((Cat) a).getBreed().equalsIgnoreCase(breed)) return a;
-}
-}
-return null;
-}
-public Animal matchAdopter(int minAge, int maxAge) {
-for (Animal a : animals) {
+    public void intake(Animal animal) {
+        animals.add(animal);
+        System.out.println("✅ Animal intake successful: " + animal.name);
+    }
 
-if (!a.isAdopted() && a.getAge() >= minAge && a.getAge() <= maxAge) {
-return a;
-}
-}
-return null;
-}
-public void adopt(int adopterId, int animalId) {
-Adopter adopter = null;
-Animal animal = null;
-for (Adopter ad : adopters) {
-if (ad.getAdopterId() == adopterId && ad.isApproved()) {
-adopter = ad;
-break;
-}
-}
-for (Animal a : animals) {
-if (a.getAnimalId() == animalId && !a.isAdopted()) {
-animal = a;
-break;
-}
-}
-if (adopter != null && animal != null) {
-animal.markAdopted();
-String log = "🎉" + adopter.getName() + " adopted " + animal.name + " (ID: " + animalId + ")";
-adoptionLogs.add(log);
-System.out.println(log);
-} else {
-System.out.println("❌Adoption failed. Check adopter approval or animal availability.");
-}
-}
-public void printAdoptionLogs() {
+    public void registerAdopter(Adopter adopter) {
+        adopters.add(adopter);
+        System.out.println("✅ Adopter registered: " + adopter.getName());
+    }
 
-System.out.println("📋Adoption Logs:");
-for (String log : adoptionLogs) {
-System.out.println(log);
+    public void vaccinate(int animalId) {
+        for (Animal a : animals) {
+            if (a.getAnimalId() == animalId && !a.getHealthStatus().equalsIgnoreCase("Vaccinated")) {
+                a.setHealthStatus("Vaccinated");
+                System.out.println("💉 Animal ID " + animalId + " has been vaccinated.");
+                return;
+            }
+        }
+        System.out.println("⚠️ Animal not found or already vaccinated.");
+    }
+
+    public Animal matchAdopter(String species) {
+        for (Animal a : animals) {
+            if (a.getSpecies().equalsIgnoreCase(species) && !a.isAdopted()) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    public Animal matchAdopter(String species, String breed) {
+        for (Animal a : animals) {
+            if (a.getSpecies().equalsIgnoreCase(species) && !a.isAdopted()) {
+                if (a instanceof Dog && ((Dog) a).getBreed().equalsIgnoreCase(breed)) return a;
+                if (a instanceof Cat && ((Cat) a).getBreed().equalsIgnoreCase(breed)) return a;
+            }
+        }
+        return null;
+    }
+
+    public Animal matchAdopter(int minAge, int maxAge) {
+        for (Animal a : animals) {
+            if (!a.isAdopted() && a.getAge() >= minAge && a.getAge() <= maxAge) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    public void adopt(int adopterId, int animalId) {
+        Adopter adopter = null;
+        Animal animal = null;
+        for (Adopter ad : adopters) {
+            if (ad.getAdopterId() == adopterId && ad.isApproved()) {
+                adopter = ad;
+                break;
+            }
+        }
+        for (Animal a : animals) {
+            if (a.getAnimalId() == animalId && !a.isAdopted()) {
+                animal = a;
+                break;
+            }
+        }
+        if (adopter != null && animal != null) {
+            animal.markAdopted();
+            String log = "🎉 " + adopter.getName() + " adopted " + animal.name + " (ID: " + animalId + ")";
+            adoptionLogs.add(log);
+            System.out.println(log);
+        } else {
+            System.out.println("❌ Adoption failed. Check adopter approval or animal availability.");
+        }
+    }
+
+    public void printAdoptionLogs() {
+        System.out.println("📋 Adoption Logs:");
+        for (String log : adoptionLogs) {
+            System.out.println(log);
+        }
+    }
+
+    public void printAvailableAnimals() {
+        System.out.println("📋 Animals Available for Adoption:");
+        for (Animal a : animals) {
+            if (!a.isAdopted()) {
+                a.displayProfile();
+            }
+        }
+    }
 }
-}
-public void printAvailableAnimals() {
-System.out.println("📋Animals Available for Adoption:");
-for (Animal a : animals) {
-if (!a.isAdopted()) {
-a.displayProfile(); // Polymorphism in action
-}
-}
-}
-}
+
+// Main class
 public class ShelterAppMain {
-public static void main(String[] args) {
-ShelterService service = new ShelterService();
-Animal dog1 = new Dog(1, "Buddy", 3, "Not Vaccinated", "Labrador", "Friendly");
-Animal cat1 = new Cat(2, "Whiskers", 2, "Not Vaccinated", "Siamese", "Calm");
-Animal dog2 = new Dog(3, "Rex", 5, "Not Vaccinated", "German Shepherd", "Alert");
-service.intake(dog1);
-service.intake(cat1);
-service.intake(dog2);
-Adopter adopter1 = new Adopter(101, "Alice", "555-1234", "Dog-Labrador", true);
-Adopter adopter2 = new Adopter(102, "Bob", "555-5678", "Cat-Siamese", true);
-service.registerAdopter(adopter1);
-service.registerAdopter(adopter2);
-service.vaccinate(1);
-service.vaccinate(2);
-Animal match1 = service.matchAdopter("Dog", "Labrador");
-if (match1 != null) {
+    public static void main(String[] args) {
+        ShelterService service = new ShelterService();
 
-service.adopt(101, match1.getAnimalId());
-}
-Animal match2 = service.matchAdopter("Cat", "Siamese");
-if (match2 != null) {
-service.adopt(102, match2.getAnimalId());
-}
-System.out.println();
-service.printAdoptionLogs();
-System.out.println();
-service.printAvailableAnimals();
-}
+        // Intake animals
+        Animal dog1 = new Dog(1, "Buddy", 3, "Not Vaccinated", "Labrador", "Friendly");
+        Animal cat1 = new Cat(2, "Whiskers", 2, "Not Vaccinated", "Siamese", "Calm");
+        Animal dog2 = new Dog(3, "Rex", 5, "Not Vaccinated", "German Shepherd", "Alert");
+
+        service.intake(dog1);
+        service.intake(cat1);
+        service.intake(dog2);
+
+        // Register adopters
+        Adopter adopter1 = new Adopter(101, "Alice", "555-1234", "Dog-Labrador", true);
+        Adopter adopter2 = new Adopter(102, "Bob", "555-5678", "Cat-Siamese", true);
+
+        service.registerAdopter(adopter1);
+        service.registerAdopter(adopter2);
+
+        // Vaccinate some animals
+        service.vaccinate(1);
+        service.vaccinate(2);
+
+        // Matching and adoption process
+        Animal match1 = service.matchAdopter("Dog", "Labrador");
+        if (match1 != null) {
+            service.adopt(101, match1.getAnimalId());
+        }
+
+        Animal match2 = service.matchAdopter("Cat", "Siamese");
+        if (match2 != null) {
+            service.adopt(102, match2.getAnimalId());
+        }
+
+        System.out.println();
+        service.printAdoptionLogs();
+
+        System.out.println();
+        service.printAvailableAnimals();
+    }
 }
